@@ -1,0 +1,766 @@
+Nailcanvas landing · HTML
+Copy
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>NailCanvas – Turn Your Dress Into Nail Art</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+  :root {
+    --cream: #FDF7F0;
+    --lavender: #B5A8D1;
+    --lavender-light: #E8E3F4;
+    --rose: #E0AFA0;
+    --rose-light: #F5E8E3;
+    --plum: #5F4B66;
+    --plum-dark: #3D2E42;
+    --text: #2A1F2E;
+    --text-muted: #7A6880;
+    --white: #FFFFFF;
+    --gold: #C9A84C;
+  }
+ 
+  html { scroll-behavior: smooth; }
+ 
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+ 
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(253,247,240,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(90,60,100,0.1);
+    padding: 0 5%;
+    height: 64px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem; font-weight: 600; letter-spacing: 0.04em;
+    color: var(--plum-dark); text-decoration: none;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { font-size: 0.85rem; color: var(--text-muted); text-decoration: none; letter-spacing: 0.05em; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--plum); }
+  .nav-cta {
+    background: var(--plum); color: white;
+    padding: 0.45rem 1.2rem; border-radius: 999px;
+    font-size: 0.82rem; font-weight: 500; letter-spacing: 0.04em;
+    text-decoration: none; transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--plum-dark); }
+ 
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    padding: 100px 5% 60px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -100px; right: -200px;
+    width: 700px; height: 700px; border-radius: 50%;
+    background: radial-gradient(circle, #E8E3F4 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    font-size: 0.78rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--gold); font-weight: 500; margin-bottom: 1rem;
+  }
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    font-weight: 300; line-height: 1.1; letter-spacing: -0.01em;
+    color: var(--plum-dark); margin-bottom: 1.5rem;
+  }
+  .hero h1 em { font-style: italic; color: var(--gold); }
+  .hero p {
+    font-size: 1rem; color: var(--text-muted); line-height: 1.7;
+    max-width: 480px; margin-bottom: 2.5rem;
+  }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
+  .btn-primary {
+    background: var(--plum); color: white;
+    padding: 0.75rem 2rem; border-radius: 999px;
+    font-size: 0.9rem; font-weight: 500; text-decoration: none;
+    transition: all 0.2s; display: inline-flex; align-items: center; gap: 0.5rem;
+  }
+  .btn-primary:hover { background: var(--plum-dark); transform: translateY(-1px); }
+  .btn-outline {
+    color: var(--plum); border: 1.5px solid var(--lavender);
+    padding: 0.75rem 1.8rem; border-radius: 999px;
+    font-size: 0.9rem; font-weight: 400; text-decoration: none;
+    transition: all 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--plum); background: var(--lavender-light); }
+ 
+  /* NAIL MOCKUP */
+  .hero-visual {
+    display: flex; flex-direction: column; align-items: center; gap: 1.5rem;
+    position: relative;
+  }
+  .nail-hand {
+    display: flex; gap: 14px; align-items: flex-end;
+    background: white; padding: 2rem 2.5rem 2.5rem;
+    border-radius: 2.5rem; box-shadow: 0 20px 60px rgba(90,60,100,0.12);
+  }
+  .nail-finger {
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+  }
+  .nail {
+    border-radius: 50% 50% 40% 40% / 60% 60% 40% 40%;
+    position: relative; overflow: hidden;
+  }
+  .nail-thumb { width: 38px; height: 46px; }
+  .nail-index { width: 32px; height: 58px; }
+  .nail-middle { width: 34px; height: 64px; }
+  .nail-ring { width: 30px; height: 56px; }
+  .nail-pinky { width: 26px; height: 44px; }
+ 
+  .n1 { background: linear-gradient(145deg, #2a2a2a, #1a1a1a); }
+  .n1::after { content: ''; position: absolute; top: 20%; left: 20%; width: 30%; height: 20%; background: rgba(201,168,76,0.6); border-radius: 50%; }
+  .n2 { background: linear-gradient(145deg, #7A9E87, #5a7d67); }
+  .n2::after { content: ''; position: absolute; top: 15%; left: 15%; width: 40%; height: 25%; background: rgba(255,255,255,0.35); border-radius: 50%; }
+  .n3 { background: linear-gradient(145deg, #9B7EC8, #7B5EA8); }
+  .n3::after { content: ''; position: absolute; top: 10%; left: 10%; width: 50%; height: 30%; background: rgba(255,255,255,0.25); border-radius: 50%; }
+  .n4 { background: linear-gradient(145deg, #D4B8A0, #c0a08a); }
+  .n4::after { content: ''; position: absolute; top: 15%; left: 20%; width: 35%; height: 20%; background: rgba(255,255,255,0.4); border-radius: 50%; }
+  .n5 { background: linear-gradient(145deg, #C0C0C0, #A8A8A8); }
+  .n5::after { content: ''; position: absolute; top: 15%; left: 15%; width: 40%; height: 25%; background: rgba(255,255,255,0.4); border-radius: 50%; }
+ 
+  .finger-base {
+    width: 34px; height: 18px;
+    background: #f0d4b8; border-radius: 4px 4px 8px 8px;
+  }
+  .nail-thumb .finger-base { width: 40px; }
+  .nail-pinky .finger-base { width: 28px; }
+ 
+  /* AI badge */
+  .ai-badge {
+    background: white; padding: 0.7rem 1.2rem;
+    border-radius: 1rem; box-shadow: 0 8px 30px rgba(90,60,100,0.12);
+    display: flex; align-items: center; gap: 0.7rem;
+    font-size: 0.82rem; color: var(--text-muted);
+    align-self: flex-start;
+  }
+  .ai-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--lavender); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.3); opacity: 0.7; } }
+ 
+  /* STATS BAR */
+  .stats-bar {
+    background: var(--plum-dark);
+    padding: 1.5rem 5%;
+    display: flex; justify-content: space-around; flex-wrap: wrap; gap: 1rem;
+  }
+  .stat-item { text-align: center; }
+  .stat-num { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 600; color: var(--gold); }
+  .stat-label { font-size: 0.78rem; color: rgba(255,255,255,0.6); letter-spacing: 0.08em; text-transform: uppercase; }
+ 
+  /* SECTION COMMON */
+  section { padding: 6rem 5%; }
+  .section-label {
+    font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--gold); font-weight: 500; margin-bottom: 0.8rem;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3rem); font-weight: 300; line-height: 1.15;
+    color: var(--plum-dark); margin-bottom: 1rem;
+  }
+  .section-title em { font-style: italic; color: var(--gold); }
+  .section-sub { font-size: 1rem; color: var(--text-muted); max-width: 520px; line-height: 1.7; }
+ 
+  /* HOW IT WORKS */
+  .how-it-works { background: white; }
+  .steps-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem;
+    margin-top: 3.5rem;
+  }
+  .step-card {
+    padding: 2rem; border-radius: 1.5rem;
+    border: 1px solid rgba(181,168,209,0.3);
+    transition: all 0.3s; position: relative;
+  }
+  .step-card:hover { border-color: var(--lavender); transform: translateY(-4px); box-shadow: 0 12px 40px rgba(181,168,209,0.25); }
+  .step-num {
+    font-family: 'Cormorant Garamond', serif; font-size: 3.5rem; font-weight: 300;
+    color: var(--lavender-light); line-height: 1; margin-bottom: 1rem;
+  }
+  .step-icon {
+    width: 48px; height: 48px; border-radius: 12px;
+    background: var(--lavender-light);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.2rem;
+  }
+  .step-icon svg { width: 22px; height: 22px; stroke: var(--plum); stroke-width: 1.5; fill: none; }
+  .step-card h3 { font-size: 1.1rem; font-weight: 500; margin-bottom: 0.6rem; color: var(--plum-dark); }
+  .step-card p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; }
+ 
+  /* DESIGN SHOWCASE */
+  .showcase { background: var(--cream); }
+  .designs-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem;
+    margin-top: 3.5rem;
+  }
+  .design-card {
+    border-radius: 1.5rem; overflow: hidden;
+    background: white; box-shadow: 0 4px 20px rgba(90,60,100,0.08);
+    transition: transform 0.3s;
+  }
+  .design-card:hover { transform: translateY(-6px); }
+  .design-nail-preview {
+    height: 180px; display: flex; align-items: center; justify-content: center;
+    gap: 8px; padding: 1.5rem;
+  }
+  .preview-nail {
+    border-radius: 50% 50% 35% 35% / 55% 55% 45% 45%;
+    width: 28px; height: 50px;
+  }
+  .dc1 .design-nail-preview { background: linear-gradient(135deg, #1a1a1a, #2a2a2a); }
+  .dc1 .preview-nail:nth-child(1) { background: #1a1a1a; }
+  .dc1 .preview-nail:nth-child(2) { background: linear-gradient(#C9A84C, #a08030); }
+  .dc1 .preview-nail:nth-child(3) { background: #1a1a1a; }
+  .dc1 .preview-nail:nth-child(4) { background: linear-gradient(#C9A84C, #a08030); }
+  .dc1 .preview-nail:nth-child(5) { background: #1a1a1a; }
+ 
+  .dc2 .design-nail-preview { background: linear-gradient(135deg, #e8f4e8, #d0ebd0); }
+  .dc2 .preview-nail { background: linear-gradient(145deg, #7A9E87, #5a7d67); }
+ 
+  .dc3 .design-nail-preview { background: linear-gradient(135deg, #f3eff8, #e8e0f5); }
+  .dc3 .preview-nail:nth-child(odd) { background: linear-gradient(145deg, #9B7EC8, #7B5EA8); }
+  .dc3 .preview-nail:nth-child(even) { background: linear-gradient(145deg, #F0C4D4, #e0a4b4); }
+ 
+  .dc4 .design-nail-preview { background: linear-gradient(135deg, #f5ece4, #ede0d4); }
+  .dc4 .preview-nail { background: linear-gradient(145deg, #D4B8A0, #c0a08a); }
+ 
+  .design-info { padding: 1rem 1.2rem 1.2rem; }
+  .design-info h4 { font-size: 0.9rem; font-weight: 500; color: var(--plum-dark); margin-bottom: 0.3rem; }
+  .design-meta { display: flex; justify-content: space-between; align-items: center; }
+  .design-from { font-size: 0.78rem; color: var(--text-muted); }
+  .design-price { font-size: 0.85rem; font-weight: 500; color: var(--plum); }
+  .emotion-tag {
+    display: inline-block; font-size: 0.7rem; letter-spacing: 0.06em;
+    padding: 0.2rem 0.7rem; border-radius: 999px;
+    background: var(--lavender-light); color: var(--plum);
+    margin-bottom: 0.5rem;
+  }
+ 
+  /* HOW MARKETPLACE */
+  .marketplace { background: white; }
+  .market-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; margin-top: 3rem; }
+  .market-table {
+    width: 100%; border-collapse: collapse; font-size: 0.88rem;
+    box-shadow: 0 4px 20px rgba(90,60,100,0.1); border-radius: 1rem; overflow: hidden;
+  }
+  .market-table thead { background: var(--plum); color: white; }
+  .market-table th { padding: 0.9rem 1rem; text-align: left; font-weight: 400; letter-spacing: 0.05em; font-size: 0.8rem; }
+  .market-table td { padding: 0.85rem 1rem; border-bottom: 1px solid rgba(181,168,209,0.2); color: var(--text-muted); }
+  .market-table tr:last-child td { border-bottom: none; }
+  .market-table tr:hover td { background: var(--lavender-light); }
+  .commit-btn {
+    background: var(--plum); color: white;
+    border: none; padding: 0.35rem 0.9rem; border-radius: 999px;
+    font-size: 0.78rem; cursor: pointer; transition: background 0.2s;
+  }
+  .commit-btn:hover { background: var(--plum-dark); }
+  .type-tag {
+    font-size: 0.72rem; padding: 0.18rem 0.6rem; border-radius: 999px;
+    background: var(--rose-light); color: #8B4A3A;
+  }
+ 
+  /* ARTIST OF THE MONTH */
+  .artist-month {
+    background: var(--plum-dark);
+    padding: 5rem 5%;
+  }
+  .artist-month .section-title { color: white; }
+  .artist-month .section-label { color: var(--gold); }
+  .artist-card-big {
+    display: grid; grid-template-columns: 1fr 1.6fr; gap: 3rem; margin-top: 3rem;
+    background: rgba(255,255,255,0.05); border-radius: 2rem; padding: 2.5rem;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .artist-avatar {
+    width: 100%; aspect-ratio: 3/4; border-radius: 1.5rem;
+    background: linear-gradient(145deg, var(--lavender), var(--rose));
+    display: flex; align-items: flex-end; padding: 1.2rem;
+    position: relative; overflow: hidden;
+  }
+  .artist-avatar::before {
+    content: ''; position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Ccircle cx='30' cy='20' r='14' fill='rgba(255,255,255,0.15)'/%3E%3Cellipse cx='30' cy='50' rx='20' ry='18' fill='rgba(255,255,255,0.12)'/%3E%3C/svg%3E") center/cover;
+  }
+  .artist-name-tag {
+    background: rgba(255,255,255,0.9); border-radius: 0.8rem;
+    padding: 0.6rem 1rem; position: relative; z-index: 1;
+  }
+  .artist-name-tag strong { display: block; font-size: 0.9rem; color: var(--plum-dark); }
+  .artist-name-tag span { font-size: 0.75rem; color: var(--text-muted); }
+  .artist-info h3 { font-family: 'Cormorant Garamond', serif; font-size: 2rem; color: white; font-weight: 300; margin-bottom: 1rem; }
+  .artist-info p { color: rgba(255,255,255,0.65); line-height: 1.7; margin-bottom: 1.5rem; font-size: 0.95rem; }
+  .artist-discount {
+    display: inline-block; background: var(--gold); color: var(--plum-dark);
+    padding: 0.4rem 1.2rem; border-radius: 999px; font-size: 0.82rem; font-weight: 500;
+    margin-bottom: 1rem;
+  }
+  .artist-works { display: flex; gap: 0.8rem; flex-wrap: wrap; margin-top: 1.5rem; }
+  .work-thumb {
+    width: 72px; height: 72px; border-radius: 0.8rem;
+    border: 1px solid rgba(255,255,255,0.15);
+  }
+  .wt1 { background: linear-gradient(135deg, #C9A84C, #2a2a2a); }
+  .wt2 { background: linear-gradient(135deg, #7A9E87, #E0AFA0); }
+  .wt3 { background: linear-gradient(135deg, #9B7EC8, #F0C4D4); }
+  .wt4 { background: linear-gradient(135deg, #D4B8A0, #C0C0C0); }
+ 
+  /* BLOG FOOTER */
+  .blog-footer { background: var(--cream); border-top: 1px solid rgba(181,168,209,0.3); padding: 4rem 5%; }
+  .blog-label { font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); font-weight: 500; margin-bottom: 2rem; }
+  .blog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .blog-card {
+    background: white; border-radius: 1rem; overflow: hidden;
+    border: 1px solid rgba(181,168,209,0.2); transition: all 0.2s;
+  }
+  .blog-card:hover { border-color: var(--lavender); transform: translateY(-3px); }
+  .blog-thumb { height: 110px; display: flex; align-items: center; justify-content: center; }
+  .bt1 { background: linear-gradient(135deg, #e8e3f4, #d8d0ec); }
+  .bt2 { background: linear-gradient(135deg, #f5e8e3, #edd8d0); }
+  .bt3 { background: linear-gradient(135deg, #e8f0e8, #d0e4d0); }
+  .blog-thumb-icon { font-size: 2.5rem; }
+  .blog-copy { padding: 1rem 1.1rem; }
+  .blog-copy h4 { font-size: 0.88rem; font-weight: 500; color: var(--plum-dark); margin-bottom: 0.4rem; line-height: 1.3; }
+  .blog-copy p { font-size: 0.8rem; color: var(--text-muted); line-height: 1.5; }
+  .read-time { font-size: 0.72rem; color: var(--gold); margin-top: 0.5rem; }
+ 
+  /* FOOTER MAIN */
+  footer {
+    background: var(--plum-dark); color: white;
+    padding: 4rem 5% 2rem;
+  }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem; font-weight: 600; color: white; margin-bottom: 0.8rem;
+  }
+  .footer-logo span { color: var(--gold); }
+  footer p { font-size: 0.85rem; color: rgba(255,255,255,0.55); line-height: 1.7; margin-bottom: 1.5rem; }
+  .footer-join { display: flex; gap: 0.7rem; }
+  .footer-join a {
+    font-size: 0.8rem; padding: 0.45rem 1rem; border-radius: 999px; text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.2); color: rgba(255,255,255,0.7); transition: all 0.2s;
+  }
+  .footer-join a:hover { border-color: var(--gold); color: var(--gold); }
+  .footer-col h5 { font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.2rem; }
+  .footer-col ul { list-style: none; }
+  .footer-col li { margin-bottom: 0.6rem; }
+  .footer-col a { font-size: 0.85rem; color: rgba(255,255,255,0.55); text-decoration: none; transition: color 0.2s; }
+  .footer-col a:hover { color: white; }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 1.5rem; display: flex; justify-content: space-between; align-items: center; }
+  .footer-bottom p { font-size: 0.78rem; color: rgba(255,255,255,0.35); margin: 0; }
+ 
+  /* NOTIFY BANNER */
+  .notify-banner {
+    background: linear-gradient(135deg, var(--lavender-light), var(--rose-light));
+    padding: 4rem 5%; text-align: center;
+  }
+  .notify-banner h2 { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; font-weight: 300; color: var(--plum-dark); margin-bottom: 0.8rem; }
+  .notify-form { display: flex; gap: 0.7rem; justify-content: center; margin-top: 1.5rem; flex-wrap: wrap; }
+  .notify-input {
+    padding: 0.7rem 1.4rem; border-radius: 999px;
+    border: 1.5px solid var(--lavender); background: white;
+    font-size: 0.9rem; font-family: 'DM Sans', sans-serif;
+    outline: none; width: 280px;
+  }
+  .notify-input:focus { border-color: var(--plum); }
+  .notify-btn {
+    background: var(--plum); color: white;
+    padding: 0.7rem 1.8rem; border-radius: 999px;
+    font-size: 0.9rem; font-family: 'DM Sans', sans-serif; font-weight: 500;
+    border: none; cursor: pointer; transition: background 0.2s;
+  }
+  .notify-btn:hover { background: var(--plum-dark); }
+ 
+  /* ROLE CARDS */
+  .roles { background: white; }
+  .roles-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 3rem; }
+  .role-card {
+    padding: 2.5rem 2rem; border-radius: 1.5rem;
+    border: 1px solid rgba(181,168,209,0.3); text-align: center;
+    transition: all 0.3s; cursor: pointer;
+  }
+  .role-card:hover { border-color: var(--plum); box-shadow: 0 12px 40px rgba(95,75,102,0.15); }
+  .role-icon { font-size: 2.5rem; margin-bottom: 1.2rem; }
+  .role-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 400; color: var(--plum-dark); margin-bottom: 0.6rem; }
+  .role-card p { font-size: 0.88rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 1.2rem; }
+  .role-link { font-size: 0.85rem; color: var(--plum); text-decoration: none; font-weight: 500; }
+ 
+  @media (max-width: 768px) {
+    .hero { grid-template-columns: 1fr; }
+    .steps-grid, .designs-grid, .roles-grid, .blog-grid { grid-template-columns: 1fr; }
+    .market-grid, .artist-card-big, .footer-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+ 
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Nail<span>Canvas</span></a>
+  <ul class="nav-links">
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#designs">Designs</a></li>
+    <li><a href="#marketplace">Marketplace</a></li>
+    <li><a href="#blog">Health Tips</a></li>
+  </ul>
+  <a href="#notify" class="nav-cta">Get Early Access</a>
+</nav>
+ 
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <p class="hero-eyebrow">AI-Powered Nail Art Platform</p>
+    <h1>Turn your <em>dress</em> into nail art, instantly</h1>
+    <p>Upload a photo of your hand and your outfit — our AI generates custom nail designs matched to your skin tone, nail shape, and style. Then connect with artists who can make it real.</p>
+    <div class="hero-actions">
+      <a href="#how" class="btn-primary">Try the AI Studio →</a>
+      <a href="#marketplace" class="btn-outline">Browse Designs</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="ai-badge">
+      <div class="ai-dot"></div>
+      AI analyzing nail shape & skin tone…
+    </div>
+    <div class="nail-hand">
+      <div class="nail-finger nail-thumb">
+        <div class="nail n1 nail-thumb"></div>
+        <div class="finger-base"></div>
+      </div>
+      <div class="nail-finger nail-index">
+        <div class="nail n2 nail-index"></div>
+        <div class="finger-base"></div>
+      </div>
+      <div class="nail-finger nail-middle">
+        <div class="nail n3 nail-middle"></div>
+        <div class="finger-base"></div>
+      </div>
+      <div class="nail-finger nail-ring">
+        <div class="nail n4 nail-ring"></div>
+        <div class="finger-base"></div>
+      </div>
+      <div class="nail-finger nail-pinky">
+        <div class="nail n5 nail-pinky"></div>
+        <div class="finger-base"></div>
+      </div>
+    </div>
+    <p style="font-size:0.78rem; color: var(--text-muted); text-align:center; font-style:italic;">Recommended: Almond shape · Size S · Warm palette</p>
+  </div>
+</section>
+ 
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat-item"><div class="stat-num">500+</div><div class="stat-label">Artists & Salons</div></div>
+  <div class="stat-item"><div class="stat-num">12K+</div><div class="stat-label">AI Designs Generated</div></div>
+  <div class="stat-item"><div class="stat-num">95%</div><div class="stat-label">Match Accuracy</div></div>
+  <div class="stat-item"><div class="stat-num">48h</div><div class="stat-label">Avg. Delivery Time</div></div>
+</div>
+ 
+<!-- HOW IT WORKS -->
+<section class="how-it-works" id="how">
+  <p class="section-label">The Process</p>
+  <h2 class="section-title">From hand to <em>art</em> in three steps</h2>
+  <p class="section-sub">Our AI analyzes your hand, understands your style, and connects you with artists who bring the design to life.</p>
+  <div class="steps-grid">
+    <div class="step-card">
+      <div class="step-num">01</div>
+      <div class="step-icon">
+        <svg viewBox="0 0 24 24"><path d="M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9z"/><path d="m3 9 9 6 9-6"/></svg>
+      </div>
+      <h3>Upload your hand + outfit</h3>
+      <p>Share a photo of your flat hand (white background) and describe your dress or occasion. Add a reference image for inspiration.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">02</div>
+      <div class="step-icon">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 12h6M12 9v6"/></svg>
+      </div>
+      <h3>AI generates 3–5 designs</h3>
+      <p>Our AI detects your nail shape, estimates sizing, reads your skin tone, and produces matched design mockups with color palettes.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">03</div>
+      <div class="step-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      </div>
+      <h3>Choose an artist & order</h3>
+      <p>See who can make your design — local salons, press-on artists, or digital template sellers. Compare prices and commit in one tap.</p>
+    </div>
+  </div>
+</section>
+ 
+<!-- DESIGNS -->
+<section class="showcase" id="designs">
+  <p class="section-label">Recent AI Ideas</p>
+  <h2 class="section-title">Designs the AI <em>imagined</em></h2>
+  <p class="section-sub">Browse recent AI-generated concepts. Each design has artists ready to quote you a price.</p>
+  <div class="designs-grid">
+    <div class="design-card dc1">
+      <div class="design-nail-preview">
+        <div class="preview-nail"></div>
+        <div class="preview-nail"></div>
+        <div class="preview-nail"></div>
+        <div class="preview-nail"></div>
+        <div class="preview-nail"></div>
+      </div>
+      <div class="design-info">
+        <span class="emotion-tag">Confidence</span>
+        <h4>Black Velvet + Gold Chrome</h4>
+        <div class="design-meta"><span class="design-from">3 artists ready</span><span class="design-price">from $38</span></div>
+      </div>
+    </div>
+    <div class="design-card dc2">
+      <div class="design-nail-preview">
+        <div class="preview-nail"></div>
+        <div class="preview-nail"></div>
+        <div class="preview-nail"></div>
+        <div class="preview-nail"></div>
+        <div class="preview-nail"></div>
+      </div>
+      <div class="design-info">
+        <span class="emotion-tag">Calmness</span>
+        <h4>Sage Green White Swirl</h4>
+        <div class="design-meta"><span class="design-from">5 artists ready</span><span class="design-price">from $29</span></div>
+      </div>
+    </div>
+    <div class="design-card dc3">
+      <div class="design-nail-preview">
+        <div class="preview-nail"></div>
+        <div class="preview-nail"></div>
+        <div class="preview-nail"></div>
+        <div class="preview-nail"></div>
+        <div class="preview-nail"></div>
+      </div>
+      <div class="design-info">
+        <span class="emotion-tag">Creativity</span>
+        <h4>Lavender + Blush Abstract</h4>
+        <div class="design-meta"><span class="design-from">2 artists ready</span><span class="design-price">from $45</span></div>
+      </div>
+    </div>
+    <div class="design-card dc4">
+      <div class="design-nail-preview">
+        <div class="preview-nail"></div>
+        <div class="preview-nail"></div>
+        <div class="preview-nail"></div>
+        <div class="preview-nail"></div>
+        <div class="preview-nail"></div>
+      </div>
+      <div class="design-info">
+        <span class="emotion-tag">Elegance</span>
+        <h4>Nude Pearl French Tip</h4>
+        <div class="design-meta"><span class="design-from">7 artists ready</span><span class="design-price">from $22</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- MARKETPLACE -->
+<section class="marketplace" id="marketplace">
+  <p class="section-label">The Marketplace</p>
+  <div class="market-grid">
+    <div>
+      <h2 class="section-title">See who can <em>make it</em> for you</h2>
+      <p class="section-sub">Every AI-generated design gets broadcast to local salons, press-on artists, and digital sellers. They compete to give you the best price.</p>
+      <br/>
+      <a href="#notify" class="btn-primary">Request a Design →</a>
+    </div>
+    <div>
+      <p style="font-size:0.78rem; color:var(--text-muted); margin-bottom:0.6rem; font-weight:500; letter-spacing:0.06em; text-transform:uppercase;">AI Idea #422 — "Black velvet + moon phase"</p>
+      <table class="market-table">
+        <thead>
+          <tr><th>Seller</th><th>Type</th><th>Price</th><th>Days</th><th></th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Glossy Nails</td>
+            <td><span class="type-tag">Salon</span></td>
+            <td>$55</td>
+            <td>Appt</td>
+            <td><button class="commit-btn">Book →</button></td>
+          </tr>
+          <tr>
+            <td>PressOnByLuna</td>
+            <td><span class="type-tag">Press-on</span></td>
+            <td>$47</td>
+            <td>5 days</td>
+            <td><button class="commit-btn">Buy →</button></td>
+          </tr>
+          <tr>
+            <td>NailTemplateCo</td>
+            <td><span class="type-tag">Digital</span></td>
+            <td>$7</td>
+            <td>Instant</td>
+            <td><button class="commit-btn">Get →</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+ 
+<!-- ARTIST OF THE MONTH -->
+<section class="artist-month">
+  <p class="section-label">Artist of the Month</p>
+  <h2 class="section-title">Spotlight: <em>Luna Park</em></h2>
+  <div class="artist-card-big">
+    <div class="artist-avatar">
+      <div class="artist-name-tag">
+        <strong>Luna Park</strong>
+        <span>Press-on Artist · Brooklyn, NY</span>
+      </div>
+    </div>
+    <div class="artist-info">
+      <h3>"I treat every nail like a tiny painting with a mood of its own."</h3>
+      <p>Luna started making press-ons in 2019 as a creative outlet and now ships worldwide. Her signature style blends Korean minimalism with rich, moody tones — think sage and midnight blue on textured matte bases. She's fulfilled over 400 custom AI requests on NailCanvas.</p>
+      <span class="artist-discount">Use code LUNA15 for 15% off her shop</span>
+      <div>
+        <p style="font-size:0.82rem; color:rgba(255,255,255,0.5); margin-bottom:0.6rem;">Recent Work</p>
+        <div class="artist-works">
+          <div class="work-thumb wt1"></div>
+          <div class="work-thumb wt2"></div>
+          <div class="work-thumb wt3"></div>
+          <div class="work-thumb wt4"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- ROLES -->
+<section class="roles">
+  <p class="section-label">Join NailCanvas</p>
+  <h2 class="section-title">Built for <em>everyone</em> in nail art</h2>
+  <div class="roles-grid">
+    <div class="role-card">
+      <div class="role-icon">💅</div>
+      <h3>Customers</h3>
+      <p>Get AI-generated designs matched to your style, skin tone, and occasion. Order from local artists or have press-ons shipped to you.</p>
+      <a href="#notify" class="role-link">Try the AI Studio →</a>
+    </div>
+    <div class="role-card">
+      <div class="role-icon">🏪</div>
+      <h3>Salons & Businesses</h3>
+      <p>List your services, receive AI design requests from customers, bid on jobs, and grow your client base through our platform.</p>
+      <a href="#notify" class="role-link">Register your salon →</a>
+    </div>
+    <div class="role-card">
+      <div class="role-icon">🎨</div>
+      <h3>Independent Artists</h3>
+      <p>Sell press-on sets, digital templates, or custom hand-painted art. Respond to AI ideas with your own quote and commit.</p>
+      <a href="#notify" class="role-link">Start selling →</a>
+    </div>
+  </div>
+</section>
+ 
+<!-- BLOG FOOTER -->
+<div class="blog-footer" id="blog">
+  <p class="blog-label">💚 Nail Health Corner</p>
+  <div class="blog-grid">
+    <div class="blog-card">
+      <div class="blog-thumb bt1"><div class="blog-thumb-icon">🌿</div></div>
+      <div class="blog-copy">
+        <h4>How to avoid greenies under acrylics</h4>
+        <p>Why green discoloration happens and how proper prep prevents it completely.</p>
+        <p class="read-time">1 min read</p>
+      </div>
+    </div>
+    <div class="blog-card">
+      <div class="blog-thumb bt2"><div class="blog-thumb-icon">💧</div></div>
+      <div class="blog-copy">
+        <h4>The best oils for healthy cuticles</h4>
+        <p>Jojoba, vitamin E, or argan — which actually works and how to apply it daily.</p>
+        <p class="read-time">1 min read</p>
+      </div>
+    </div>
+    <div class="blog-card">
+      <div class="blog-thumb bt3"><div class="blog-thumb-icon">⏱️</div></div>
+      <div class="blog-copy">
+        <h4>Breaks between gel manicures</h4>
+        <p>How long your natural nail needs to recover and signs you're overdoing it.</p>
+        <p class="read-time">1 min read</p>
+      </div>
+    </div>
+  </div>
+</div>
+ 
+<!-- NOTIFY -->
+<div class="notify-banner" id="notify">
+  <p style="font-size:0.78rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--gold); font-weight:500; margin-bottom:0.5rem;">Coming Soon</p>
+  <h2>Be first to try NailCanvas</h2>
+  <p style="color:var(--text-muted); font-size:0.95rem;">Join the waitlist and get 10 free AI design credits at launch.</p>
+  <div class="notify-form">
+    <input class="notify-input" type="email" placeholder="your@email.com"/>
+    <button class="notify-btn">Notify Me</button>
+  </div>
+</div>
+ 
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">Nail<span>Canvas</span></div>
+      <p>AI-powered nail art. From your outfit to your fingertips — with artists who care about craft.</p>
+      <div class="footer-join">
+        <a href="#notify">For Artists</a>
+        <a href="#notify">For Salons</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5>Platform</h5>
+      <ul>
+        <li><a href="#">AI Studio</a></li>
+        <li><a href="#">Browse Designs</a></li>
+        <li><a href="#">Marketplace</a></li>
+        <li><a href="#">Pricing</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Community</h5>
+      <ul>
+        <li><a href="#">Artist of the Month</a></li>
+        <li><a href="#">Nail Health Blog</a></li>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">Become an Artist</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Company</h5>
+      <ul>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Privacy</a></li>
+        <li><a href="#">Terms</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 NailCanvas. All rights reserved.</p>
+    <p>Made with love for nail artists everywhere 💜</p>
+  </div>
+</footer>
+ 
+</body>
+</html>
